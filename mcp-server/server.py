@@ -11,7 +11,14 @@ import datetime
 
 from mcp.server.fastmcp import FastMCP
 
-mcp = FastMCP("my-tools")
+# Render/Railway jaise hosts PORT env variable dete hain — isliye
+# port fixed na likh ke environment se le rahe hain. host aur port
+# FastMCP ke constructor mein jaate hain, run() mein nahi.
+mcp = FastMCP(
+    "my-tools",
+    host="0.0.0.0",
+    port=int(os.environ.get("PORT", 8000)),
+)
 
 
 @mcp.tool()
@@ -61,7 +68,4 @@ def reverse_text(text: str) -> str:
 
 
 if __name__ == "__main__":
-    # Render/Railway jaise hosts PORT env variable dete hain — isliye
-    # port fixed na likh ke environment se le rahe hain.
-    port = int(os.environ.get("PORT", 8000))
-    mcp.run(transport="streamable-http", host="0.0.0.0", port=port)
+    mcp.run(transport="streamable-http")
