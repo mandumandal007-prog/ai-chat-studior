@@ -26,7 +26,7 @@ jobs:
           fi
       - name: Build lite APK
         env:
-          VERSION_CODE: ${{ github.run_number }}
+          VERSION_CODE: "54"
           LITE_APK: "1"
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
@@ -50,7 +50,7 @@ jobs:
           path: dist/ai-chat-studio-lite.apk
       - uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.${{ github.run_number }}-lite
-          name: AI Chat Studio Lite v1.0.${{ github.run_number }}
+          tag_name: v1.0.54-lite
+          name: AI Chat Studio Lite v1.0.54
           files: dist/ai-chat-studio-lite.apk
           make_latest: false
