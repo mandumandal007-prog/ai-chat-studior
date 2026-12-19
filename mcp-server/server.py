@@ -1,19 +1,16 @@
 """
 My MCP Server — apne AI Chat Studio app ke MCP connector ke liye.
 
-Naya tool add karna ho toh neeche jaise hi ek naya function likho aur
-@mcp.tool() decorator laga do. Docstring hi model ko tool ka description
-dikhta hai, isliye usko clearly likhna.
+Is version mein original 4 tools ke saath 50 additional utility tools
+mcp-server/extra_mcp_tools.py se register hote hain.
 """
 
 import os
 import datetime
 
 from mcp.server.fastmcp import FastMCP
+from extra_mcp_tools import register_tools
 
-# Render/Railway jaise hosts PORT env variable dete hain — isliye
-# port fixed na likh ke environment se le rahe hain. host aur port
-# FastMCP ke constructor mein jaate hain, run() mein nahi.
 mcp = FastMCP(
     "my-tools",
     host="0.0.0.0",
@@ -24,7 +21,7 @@ mcp = FastMCP(
 @mcp.tool()
 def get_current_time() -> str:
     """Current date aur time (UTC) return karta hai."""
-    return datetime.datetime.utcnow().strftime("%Y-%m-%d %H:%M:%S UTC")
+    return datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")
 
 
 @mcp.tool()
@@ -57,14 +54,8 @@ def reverse_text(text: str) -> str:
     return text[::-1]
 
 
-# --------------------------------------------------------------------
-# Naya tool chahiye? Yahan ek example — isko copy karke apna banao:
-#
-# @mcp.tool()
-# def my_tool(param1: str, param2: int = 0) -> str:
-#     """Yahan likho ye tool kya karta hai — model isi se samjhega."""
-#     return f"Tumne diya: {param1}, {param2}"
-# --------------------------------------------------------------------
+# Register 50 additional tools after the FastMCP instance exists.
+register_tools(mcp)
 
 
 if __name__ == "__main__":
