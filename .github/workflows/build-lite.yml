@@ -1,5 +1,7 @@
 name: Build APK Lite
 on:
+  push:
+    branches: [ main ]
   workflow_dispatch:
 permissions:
   contents: write
